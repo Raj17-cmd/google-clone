@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Sign in - Google Accounts{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+
+      <div class="text-center mb-5">
+        <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" 
+             alt="Google" width="100" class="mb-4">
+        <h2 class="h4 fw-normal text-dark">Sign in</h2>
+        <p class="text-muted">Use your Google Account</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} alert-dismissible fade show mb-4">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-5">
+          <form method="POST" action="{{ url_for('main.login') }}">
+            <div class="mb-4">
+              <input type="text" name="username" class="form-control form-control-lg" 
+                     placeholder="Email or phone" required autofocus>
+            </div>
+            <div class="mb-4">
+              <input type="password" name="password" class="form-control form-control-lg" 
+                     placeholder="Password" required>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <a href="{{ url_for('main.register') }}" class="text-decoration-none text-primary fw-medium">
+                Create account
+              </a>
+              <button type="submit" class="btn btn-primary px-5 fw-medium">Next</button>
+            </div>
+
+            <!--FORGOT PASSWORD-->
+            <div class="text-center">
+              <a href="{{ url_for('main.forgot_password') }}" class="text-decoration-none text-primary small">
+                Forgot password?
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 text-muted small">
+        <a href="#" class="text-decoration-none me-3">Help</a>
+{% endblock %}        

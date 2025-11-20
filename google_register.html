@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Create your Google Account{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+      <div class="text-center mb-4">
+        <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" 
+             alt="Google" width="100" class="mb-3">
+        <h2 class="h4 fw-normal text-dark">Create your Google Account</h2>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <form method="POST">
+           
+            <div class="row g-3">
+              <div class="col-12">
+                <input type="text" name="username" class="form-control form-control-lg" 
+                       placeholder="Username" required>
+              </div>
+              <div class="col-12">
+                <input type="email" name="email" class="form-control form-control-lg" 
+                       placeholder="Your email address" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <input type="password" name="password" class="form-control form-control-lg" 
+                       placeholder="Password" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <input type="password" name="confirm_password" class="form-control form-control-lg" 
+                       placeholder="Confirm" required>
+              </div>
+            </div>
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary w-100 py-3 fw-medium">Next</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
